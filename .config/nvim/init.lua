@@ -136,7 +136,7 @@ vim.opt.wildmenu = true
 vim.opt.wildmode = { 'longest:full', 'full' }
 vim.opt.wildoptions = { 'pum','tagfile' }
 vim.opt.completeopt = { 'menu', 'menuone', 'noselect', 'fuzzy', 'popup' }
-vim.opt.autocomplete = true
+--vim.opt.autocomplete = true
 --- }}
 
 --- Tab settings {{
@@ -206,27 +206,17 @@ vim.opt.errorbells = false
 vim.opt.visualbell = false
 
 -- UI2
-local ok, ui2 = pcall(require, 'vim._core.ui2')
-if (not ok) then print("ui2 is not available") end
-    ui2.enable({
+require("vim._core.ui2").enable({
         enable = true,
         msg = {
             targets = 'msg',
-            cmd = {
-               height = 0.5,
-            },
-            dialog = {
-               height = 0.5,
-            },
-            msg = {
-                height = 0.5,
-                timeout = 4000,
-            },
             pager = {
                 height = 4,
             },
         },
     })
+vim.opt.messagesopt:append("maxheight:50")
+vim.opt.messagesopt:append("timeout:4000")
 --- }}
 
 --- Treesitter {{
