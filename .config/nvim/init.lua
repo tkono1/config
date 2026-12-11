@@ -207,14 +207,14 @@ vim.opt.visualbell = false
 
 -- UI2
 require("vim._core.ui2").enable({
-        enable = true,
-        msg = {
-            targets = 'msg',
-            pager = {
-                height = 4,
-            },
+    enable = true,
+    msg = {
+        targets = 'msg',
+        pager = {
+            height = 4,
         },
-    })
+    },
+})
 vim.opt.messagesopt:append("maxheight:50")
 vim.opt.messagesopt:append("timeout:4000")
 --- }}
